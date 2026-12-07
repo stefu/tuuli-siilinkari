@@ -123,8 +123,6 @@ footer a { color: var(--accent); }
       <div class="desc" id="desc">Haetaan havaintoja…</div>
       <div class="stats">
         <div class="stat"><span class="k">Puuska</span><span class="v"><span id="wg">–</span><small>m/s</small></span></div>
-        <div class="stat"><span class="k">Jakson kovin</span><span class="v"><span id="maxg">–</span><small>m/s</small></span></div>
-        <div class="stat"><span class="k">Suunta</span><span class="v"><span id="wd">–</span></span></div>
         <div class="stat"><span class="k">Lämpötila</span><span class="v"><span id="temp">–</span><small>°C</small></span></div>
       </div>
     </div>
@@ -289,12 +287,8 @@ function render() {
   }
   $("wg").textContent = last.wg_10min != null ? fmt(last.wg_10min) : "–";
   if (last.wg_10min != null) $("wg").style.color = windColor(last.wg_10min);
-  const maxG = Math.max(...data.map(r => r.wg_10min ?? -1));
-  $("maxg").textContent = maxG >= 0 ? fmt(maxG) : "–";
-  if (maxG >= 0) $("maxg").style.color = windColor(maxG);
   if (last.wd_10min != null) {
     const i = Math.round(last.wd_10min / 45) % 8;
-    $("wd").textContent = `${DIRS_SHORT[i]} ${Math.round(last.wd_10min)}°`;
     $("needle").style.transform = `rotate(${last.wd_10min}deg)`;
     const b = last.ws_10min != null ? BFT.find(x => last.ws_10min < x[0])[1] : "Tuuli";
     $("desc").innerHTML = `<b>${b}</b> ${DIRS[i]} · ${fmtTime(last.t)}`;
