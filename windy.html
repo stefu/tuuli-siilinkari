@@ -265,7 +265,7 @@ const arrowPlugin = {
       if (px < a.left - 1 || px > a.right + 1) continue;
       ctx.save();
       ctx.translate(px, y);
-      ctx.rotate((p.wd + 180) * Math.PI / 180); // arrow points where the wind blows to
+      ctx.rotate(p.wd * Math.PI / 180); // arrow points to where the wind comes from
       ctx.fillStyle = windColor(p.ws);
       ctx.beginPath();
       ctx.moveTo(0, -8); ctx.lineTo(5, 6); ctx.lineTo(0, 3); ctx.lineTo(-5, 6); ctx.closePath();
@@ -295,7 +295,7 @@ function render() {
   if (last.wd_10min != null) {
     const i = Math.round(last.wd_10min / 45) % 8;
     $("wd").textContent = `${DIRS_SHORT[i]} ${Math.round(last.wd_10min)}°`;
-    $("needle").style.transform = `rotate(${last.wd_10min + 180}deg)`;
+    $("needle").style.transform = `rotate(${last.wd_10min}deg)`;
     const b = last.ws_10min != null ? BFT.find(x => last.ws_10min < x[0])[1] : "Tuuli";
     $("desc").innerHTML = `<b>${b}</b> ${DIRS[i]} · ${fmtTime(last.t)}`;
   }
