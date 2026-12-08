@@ -48,8 +48,6 @@ header p { margin: 4px 0 0; color: var(--muted); }
 .tile .val small { font: 500 1rem var(--body); color: var(--muted); }
 .tile .sub { font-size: .85rem; color: var(--muted); }
 #ws { color: var(--wind); } #wg { color: var(--gust); }
-#arrow { width: 30px; height: 30px; transition: transform .4s; }
-@media (prefers-reduced-motion: reduce) { #arrow { transition: none; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -75,10 +73,7 @@ footer a { color: var(--wind); }
 
   <section class="now" aria-label="Viimeisin havainto">
     <div class="tile"><div class="lbl">Keskituuli (10 min)</div><div class="val"><span id="ws">–</span><small>m/s</small></div><div class="sub" id="bft">&nbsp;</div></div>
-    <div class="tile"><div class="lbl">Puuska (10 min)</div><div class="val"><span id="wg">–</span><small>m/s</small></div><div class="sub" id="maxg">&nbsp;</div></div>
-    <div class="tile"><div class="lbl">Suunta</div><div class="val">
-      <svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L18 20 L12 16 L6 20 Z" fill="currentColor"/></svg>
-      <span id="wd">–</span></div><div class="sub" id="wdtxt">&nbsp;</div></div>
+    <div class="tile"><div class="lbl">Puuska (10 min)</div><div class="val"><span id="wg">–</span><small>m/s</small></div><div class="sub">&nbsp;</div></div>
     <div class="tile"><div class="lbl">Lämpötila</div><div class="val"><span id="temp">–</span><small>°C</small></div><div class="sub" id="tempt">&nbsp;</div></div>
   </section>
 
@@ -162,13 +157,6 @@ function render() {
   $("ws").textContent = last.ws_10min != null ? last.ws_10min.toFixed(1) : "–";
   $("wg").textContent = last.wg_10min != null ? last.wg_10min.toFixed(1) : "–";
   if (last.ws_10min != null) $("bft").textContent = BFT.find(b => last.ws_10min < b[0])[1];
-  const maxG = Math.max(...data.map(r => r.wg_10min ?? -1));
-  $("maxg").textContent = maxG >= 0 ? `Jakson kovin ${maxG.toFixed(1)} m/s` : " ";
-  if (last.wd_10min != null) {
-    $("wd").textContent = Math.round(last.wd_10min) + "°";
-    $("wdtxt").textContent = "Tuulee suunnasta " + DIRS[Math.round(last.wd_10min / 45) % 8];
-    $("arrow").style.transform = `rotate(${last.wd_10min + 180}deg)`;
-  }
   // Lämpötila mitataan 10 minuutin välein, joten haetaan koko datasta uusin oikea arvo.
   const tl = [...lastData].reverse().find(r => r.t2m != null);
   if (tl) {
